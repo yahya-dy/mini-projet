@@ -210,5 +210,15 @@
                 return null;
             }
         }
+        public function getCategories(): array
+        {
+            try {
+                $sql = 'SELECT id, libelle FROM categories ORDER BY libelle';
+                return $this->pdo->query($sql)->fetchAll();
+            } catch (PDOException $e) {
+                error_log('getCategories : ' . $e->getMessage());
+                return [];
+            }
+        }
     }
 ?>
